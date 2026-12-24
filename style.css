@@ -382,4 +382,109 @@ header.scrolled .nav{padding:12px 24px}           /* تقليل الحشوة ع�
 .cart-item{
   display:flex;gap:14px;align-items:center;
   background:rgba(255,255,255,.03);
-  border:1px solid rgba(201,162,39,.15
+  border:1px solid rgba(201,162,39,.15);
+  border-radius:16px;padding:12px;
+  transition:border-color .2s;
+}
+.cart-item:hover{border-color:rgba(201,162,39,.4)}
+
+.cart-item .ci-thumb{width:56px;height:56px;border-radius:12px;display:grid;place-items:center;font-size:1.8rem;background:linear-gradient(160deg,#1a1a26,#0c0c12)}
+.cart-item .ci-info{flex:1;min-width:0}
+.cart-item .ci-info h4{font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} /* اسم بقص */
+.cart-item .ci-info span{font-size:.85rem;color:var(--gold2);font-weight:700}
+
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{
+  width:26px;height:26px;border-radius:50%;
+  background:rgba(201,162,39,.1);border:1px solid rgba(201,162,39,.35);
+  color:var(--gold2);cursor:pointer;font-weight:800;line-height:1;
+  transition:background .2s;
+}
+.qty button:hover{background:rgba(201,162,39,.25)}
+.qty span{min-width:20px;text-align:center;font-size:.88rem;font-weight:700}
+
+.remove{background:none;border:none;color:var(--danger);cursor:pointer;font-size:1.05rem;transition:transform .2s}
+.remove:hover{transform:scale(1.2)}
+
+.drawer-foot{padding:20px 24px;border-top:1px solid rgba(201,162,39,.2)}
+.total-row{display:flex;justify-content:space-between;margin-bottom:16px;font-weight:800;font-size:1.05rem}
+.total-row .t-price{color:var(--gold2);font-family:"Playfair Display",serif;font-size:1.3rem}
+
+.checkout{
+  width:100%;padding:16px;border:none;border-radius:999px;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  color:#1a1a1a;font-weight:900;font-size:1rem;cursor:pointer;
+  font-family:inherit;
+  transition:transform .2s, box-shadow .2s;
+  box-shadow:0 8px 24px rgba(201,162,39,.35);
+}
+.checkout:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(201,162,39,.55)}
+
+/* =========================================================
+   الفوتر
+   ========================================================= */
+footer{
+  border-top:1px solid rgba(201,162,39,.2);
+  padding:60px 24px 30px;
+  background:linear-gradient(180deg,transparent,rgba(201,162,39,.04));
+}
+
+.footer-inner{
+  max-width:1300px;margin:auto;
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px; /* 4 أعمدة */
+}
+
+.footer-brand .f-logo{display:flex;align-items:center;gap:10px;color:var(--gold2);font-weight:900;font-size:1.3rem;font-family:"Playfair Display",serif;margin-bottom:14px}
+.footer-brand p{color:var(--muted);font-size:.9rem;max-width:300px}
+
+.footer-col h5{color:var(--gold2);margin-bottom:14px;font-size:.95rem;letter-spacing:1px}
+.footer-col a{display:block;color:var(--muted);font-size:.88rem;padding:5px 0;transition:color .2s}
+.footer-col a:hover{color:var(--gold2)}
+
+.footer-bottom{max-width:1300px;margin:40px auto 0;padding-top:24px;border-top:1px solid rgba(201,162,39,.15);text-align:center;color:var(--muted);font-size:.85rem}
+
+/* =========================================================
+   Toast
+   ========================================================= */
+.toast{
+  position:fixed;bottom:28px;right:28px;z-index:200;  /* أسفل يمين */
+  background:linear-gradient(135deg,var(--card),var(--bg2));
+  border:1px solid var(--gold);color:var(--text);
+  padding:14px 24px;border-radius:14px;
+  font-size:.9rem;font-weight:600;
+  opacity:0;transform:translateY(24px);               /* مخفي ومزاح */
+  transition:all .35s cubic-bezier(.4,0,.2,1);
+  pointer-events:none;
+  box-shadow:0 12px 40px rgba(0,0,0,.6), 0 0 20px rgba(201,162,39,.25);
+}
+.toast.show{opacity:1;transform:translateY(0)}         /* حالة الظهور */
+
+/* =========================================================
+   زر العودة للأعلى
+   ========================================================= */
+#toTop{
+  position:fixed;bottom:28px;left:28px;z-index:80;
+  width:48px;height:48px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  color:#1a1a1a;border:none;cursor:pointer;
+  font-size:1.2rem;font-weight:900;
+  opacity:0;pointer-events:none;
+  transition:opacity .3s, transform .3s;
+  box-shadow:0 8px 24px rgba(201,162,39,.4);
+}
+#toTop.show{opacity:1;pointer-events:auto}
+#toTop:hover{transform:translateY(-4px)}
+
+/* =========================================================
+   استجابة الشاشات الصغيرة
+   ========================================================= */
+@media(max-width:900px){
+  .nav-links{display:none}       /* إخفاء الروابط */
+  .search{display:none}          /* إخفاء البحث */
+  .hero-stats{gap:28px}          /* تقليل المسافات */
+  .footer-inner{grid-template-columns:1fr 1fr} /* عمودين */
+  .footer-brand{grid-column:1/-1} /* العلامة تأخذ العرض كاملًا */
+}
+@media(max-width:500px){
+  .footer-inner{grid-template-columns:1fr} /* عمود واحد */
+}
