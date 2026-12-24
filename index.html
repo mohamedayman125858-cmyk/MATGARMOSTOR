@@ -1,108 +1,90 @@
-<!DOCTYPE html> <!-- تعريف نوع المستند HTML5 -->
-<html lang="ar" dir="rtl"> <!-- لغة الصفحة عربي واتجاه من اليمين لليسار -->
-
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8"> <!-- ترميز الحروف لدعم العربية -->
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- جعل الصفحة متجاوبة مع الموبايل -->
-  <title>الطاووس | Peacock — الفخامة المطلقة</title> <!-- عنوان الصفحة في التبويب -->
-
-  <!-- تحميل الخطوط من Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com"> <!-- تسريع الاتصال بسيرفر الخطوط -->
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <!-- تسريع تحميل ملفات الخطوط -->
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet"> <!-- تحميل خط Cairo للعربي و Playfair Display للإنجليزي -->
-
-  <!-- ربط ملف التنسيق الخارجي -->
-  <link rel="stylesheet" href="style.css"> <!-- استدعاء ملف CSS -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الطاووس | Peacock — الفخامة المطلقة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-  <!-- ===== شاشة التحميل ===== -->
-  <div id="loader"> <!-- حاوية شاشة التحميل -->
-    <div style="text-align:center"> <!-- توسيط المحتوى -->
-      <div class="loader-peacock">🦚</div> <!-- أيقونة الطاووس المتحركة -->
-      <div class="loader-text">PEACOCK</div> <!-- اسم المتجر تحت الأيقونة -->
+  <!-- Loader -->
+  <div id="loader">
+    <div style="text-align:center">
+      <div class="loader-peacock">🦚</div>
+      <div class="loader-text">PEACOCK</div>
     </div>
   </div>
 
-  <!-- ===== الهيدر ===== -->
-  <header id="header"> <!-- رأس الصفحة الثابت -->
-    <div class="nav"> <!-- حاوية عناصر التنقل -->
-
-      <div class="logo"> <!-- شعار المتجر -->
-        <div class="mark">🦚</div> <!-- دائرة الشعار الذهبية -->
-        الطاووس <!-- اسم المتجر -->
+  <!-- Header -->
+  <header id="header">
+    <div class="nav">
+      <div class="logo">
+        <div class="mark">🦚</div>
+        الطاووس
       </div>
-
-      <nav class="nav-links"> <!-- روابط التنقل -->
-        <a href="#products">المنتجات</a> <!-- رابط قسم المنتجات -->
-        <a href="#features">لماذا نحن</a> <!-- رابط قسم المميزات -->
-        <a href="#footer">تواصل</a> <!-- رابط الفوتر -->
+      <nav class="nav-links">
+        <a href="#products">المنتجات</a>
+        <a href="#features">لماذا نحن</a>
+        <a href="#footer">تواصل</a>
       </nav>
-
-      <div class="search"> <!-- حاوية البحث -->
-        <input type="text" id="searchInput" placeholder="ابحث عن منتج..."> <!-- حقل البحث -->
+      <div class="search">
+        <input type="text" id="searchInput" placeholder="ابحث عن منتج...">
       </div>
-
-      <button class="cart-btn" id="openCart"> <!-- زر فتح السلة -->
-        🛒 السلة <!-- نص الزر -->
-        <span class="cart-count" id="cartCount">0</span> <!-- عداد عدد المنتجات -->
+      <button class="cart-btn" id="openCart">
+        🛒 السلة
+        <span class="cart-count" id="cartCount">0</span>
       </button>
-
     </div>
   </header>
 
-  <!-- ===== قسم Hero ===== -->
-  <section class="hero"> <!-- القسم الرئيسي البارز -->
-    <div class="hero-bg"></div> <!-- خلفية متدرجة متحركة -->
-    <div class="hero-content"> <!-- محتوى الـ Hero -->
-
-      <span class="hero-eyebrow">✨ مجموعة حصرية 2025</span> <!-- شارة صغيرة فوق العنوان -->
-
-      <h1>الفخامة <span>تُحكى</span><br>باسم الطاووس</h1> <!-- العنوان الرئيسي مع كلمة مميزة -->
-
-      <p>تشكيلة منتقاة بعناية من أرقى المنتجات العالمية — حيث تلتقي الجودة بالأناقة في كل تفصيلة.</p> <!-- وصف تسويقي -->
-
-      <div class="hero-cta-group"> <!-- حاوية أزرار الدعوة للإجراء -->
-        <a href="#products" class="btn-primary">اكتشف المجموعة</a> <!-- زر رئيسي -->
-        <a href="#features" class="btn-ghost">لماذا الطاووس؟</a> <!-- زر ثانوي -->
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <span class="hero-eyebrow">✨ مجموعة حصرية 2025</span>
+      <h1>الفخامة <span>تُحكى</span><br>باسم الطاووس</h1>
+      <p>تشكيلة منتقاة بعناية من أرقى المنتجات العالمية — حيث تلتقي الجودة بالأناقة في كل تفصيلة.</p>
+      <div class="hero-cta-group">
+        <a href="#products" class="btn-primary">اكتشف المجموعة</a>
+        <a href="#features" class="btn-ghost">لماذا الطاووس؟</a>
       </div>
-
-      <div class="hero-stats"> <!-- إحصائيات المتجر -->
-        <div class="stat"><div class="num">60+</div><div class="lbl">منتج فاخر</div></div> <!-- عدد المنتجات -->
-        <div class="stat"><div class="num">8</div><div class="lbl">أقسام مميزة</div></div> <!-- عدد الأقسام -->
-        <div class="stat"><div class="num">100%</div><div class="lbl">جودة مضمونة</div></div> <!-- نسبة الجودة -->
-        <div class="stat"><div class="num">24/7</div><div class="lbl">دعم العملاء</div></div> <!-- ساعات الدعم -->
+      <div class="hero-stats">
+        <div class="stat"><div class="num">60+</div><div class="lbl">منتج فاخر</div></div>
+        <div class="stat"><div class="num">8</div><div class="lbl">أقسام مميزة</div></div>
+        <div class="stat"><div class="num">100%</div><div class="lbl">جودة مضمونة</div></div>
+        <div class="stat"><div class="num">24/7</div><div class="lbl">دعم العملاء</div></div>
       </div>
-
     </div>
   </section>
 
-  <!-- ===== قسم المميزات ===== -->
-  <section class="section" id="features"> <!-- قسم "لماذا الطاووس" -->
-    <div class="section-head"> <!-- رأس القسم -->
-      <div class="eyebrow">لماذا الطاووس</div> <!-- نص صغير فوق العنوان -->
-      <h2>تجربة <span>استثنائية</span></h2> <!-- عنوان القسم -->
-      <p>كل تفصيلة مصممة لتمنحك تجربة تسوق لا تُنسى</p> <!-- وصف -->
+  <!-- Features -->
+  <section class="section" id="features">
+    <div class="section-head">
+      <div class="eyebrow">لماذا الطاووس</div>
+      <h2>تجربة <span>استثنائية</span></h2>
+      <p>كل تفصيلة مصممة لتمنحك تجربة تسوق لا تُنسى</p>
     </div>
-
-    <div class="features"> <!-- شبكة المميزات -->
-      <div class="feature"> <!-- ميزة 1 -->
-        <div class="ico">🚚</div> <!-- أيقونة -->
-        <h4>توصيل مجاني</h4> <!-- عنوان -->
-        <p>للطلبات فوق 1000 ج.م</p> <!-- وصف -->
+    <div class="features">
+      <div class="feature">
+        <div class="ico">🚚</div>
+        <h4>توصيل مجاني</h4>
+        <p>للطلبات فوق 1000 ج.م</p>
       </div>
-      <div class="feature"> <!-- ميزة 2 -->
+      <div class="feature">
         <div class="ico">🛡️</div>
         <h4>ضمان الجودة</h4>
         <p>منتجات أصلية 100%</p>
       </div>
-      <div class="feature"> <!-- ميزة 3 -->
+      <div class="feature">
         <div class="ico">💎</div>
         <h4>فخامة حقيقية</h4>
         <p>خامات مختارة بعناية</p>
       </div>
-      <div class="feature"> <!-- ميزة 4 -->
+      <div class="feature">
         <div class="ico">↩️</div>
         <h4>إرجاع مجاني</h4>
         <p>خلال 14 يوم</p>
@@ -110,80 +92,68 @@
     </div>
   </section>
 
-  <!-- ===== قسم المنتجات ===== -->
-  <section class="section" id="products"> <!-- قسم المنتجات -->
-    <div class="section-head"> <!-- رأس القسم -->
+  <!-- Products -->
+  <section class="section" id="products">
+    <div class="section-head">
       <div class="eyebrow">المجموعة</div>
       <h2>منتجات <span>مختارة</span></h2>
       <p>اكتشف تشكيلتنا الحصرية من أرقى المنتجات</p>
     </div>
-
-    <div class="filters" id="filters"></div> <!-- حاوية أزرار الفلترة (تُملأ بالجافاسكريبت) -->
-    <div class="grid" id="grid"></div> <!-- حاوية كروت المنتجات (تُملأ بالجافاسكريبت) -->
+    <div class="filters" id="filters"></div>
+    <div class="grid" id="grid"></div>
   </section>
 
-  <!-- ===== سلة التسوق الجانبية ===== -->
-  <div class="overlay" id="overlay"></div> <!-- طبقة التعتيم خلف السلة -->
-
-  <aside class="drawer" id="drawer"> <!-- لوحة السلة الجانبية -->
-    <div class="drawer-head"> <!-- رأس السلة -->
-      <h2>🛒 سلة التسوق</h2> <!-- عنوان -->
-      <button class="close" id="closeCart">✕</button> <!-- زر الإغلاق -->
+  <!-- Cart Drawer -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="drawer">
+    <div class="drawer-head">
+      <h2>🛒 سلة التسوق</h2>
+      <button class="close" id="closeCart">✕</button>
     </div>
-
-    <div class="drawer-body" id="cartBody"></div> <!-- جسم السلة (تُملأ بالجافاسكريبت) -->
-
-    <div class="drawer-foot"> <!-- ذيل السلة -->
-      <div class="total-row"> <!-- صف الإجمالي -->
-        <span>الإجمالي</span> <!-- نص -->
-        <span class="t-price" id="cartTotal">0 ج.م</span> <!-- قيمة الإجمالي -->
+    <div class="drawer-body" id="cartBody"></div>
+    <div class="drawer-foot">
+      <div class="total-row">
+        <span>الإجمالي</span>
+        <span class="t-price" id="cartTotal">0 ج.م</span>
       </div>
-      <button class="checkout" id="checkoutBtn">إتمام الشراء</button> <!-- زر إتمام الشراء -->
+      <button class="checkout" id="checkoutBtn">إتمام الشراء</button>
     </div>
   </aside>
 
-  <!-- ===== الفوتر ===== -->
-  <footer id="footer"> <!-- تذييل الصفحة -->
-    <div class="footer-inner"> <!-- حاوية أعمدة الفوتر -->
-
-      <div class="footer-brand"> <!-- عمود العلامة التجارية -->
-        <div class="f-logo"><span style="font-size:1.5rem">🦚</span> الطاووس</div> <!-- الشعار -->
-        <p>متجرك الأول للفخامة والأناقة. نقدم لك منتجات مختارة بعناية لتليق بذوقك الرفيع.</p> <!-- وصف -->
+  <!-- Footer -->
+  <footer id="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="f-logo"><span style="font-size:1.5rem">🦚</span> الطاووس</div>
+        <p>متجرك الأول للفخامة والأناقة. نقدم لك منتجات مختارة بعناية لتليق بذوقك الرفيع.</p>
       </div>
-
-      <div class="footer-col"> <!-- عمود تسوق -->
-        <h5>تسوق</h5> <!-- عنوان -->
-        <a href="#products">جميع المنتجات</a> <!-- رابط -->
-        <a href="#products">العروض</a> <!-- رابط -->
-        <a href="#products">الجديد</a> <!-- رابط -->
+      <div class="footer-col">
+        <h5>تسوق</h5>
+        <a href="#products">جميع المنتجات</a>
+        <a href="#products">العروض</a>
+        <a href="#products">الجديد</a>
       </div>
-
-      <div class="footer-col"> <!-- عمود مساعدة -->
+      <div class="footer-col">
         <h5>مساعدة</h5>
         <a href="#">الشحن والتوصيل</a>
         <a href="#">الإرجاع والاستبدال</a>
         <a href="#">الأسئلة الشائعة</a>
       </div>
-
-      <div class="footer-col"> <!-- عمود تواصل -->
+      <div class="footer-col">
         <h5>تواصل</h5>
         <a href="#">📧 info@peacock.com</a>
         <a href="#">📱 +20 100 000 0000</a>
         <a href="#">📍 القاهرة، مصر</a>
       </div>
-
     </div>
-
-    <div class="footer-bottom"> <!-- حقوق النشر -->
+    <div class="footer-bottom">
       © 2025 الطاووس — جميع الحقوق محفوظة. صُنع بشغف ✨
     </div>
   </footer>
 
-  <button id="toTop">↑</button> <!-- زر العودة للأعلى -->
-  <div class="toast" id="toast"></div> <!-- رسالة Toast العابرة -->
+  <button id="toTop">↑</button>
+  <div class="toast" id="toast"></div>
 
-  <!-- ربط ملف الجافاسكريبت في نهاية الصفحة -->
-  <script src="script.js"></script> <!-- استدعاء ملف JS -->
-
+  <script src="script.js"></script>
 </body>
 </html>
