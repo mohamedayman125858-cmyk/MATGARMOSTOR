@@ -95,11 +95,215 @@ const cartTotal = $("#cartTotal");
 const toast = $("#toast");
 
 /* =========================================================
-   Loader
+   Loader — Cinematic Intro (60fps)
    ========================================================= */
-window.addEventListener("load", () => {
-  setTimeout(() => $("#loader").classList.add("hide"), 800);
-});
+(function initCinematicIntro() {
+  const loader = $("#loader");
+  const canvas = $("#fxCanvas");
+  if (!loader || !canvas) return;
+  const ctx = canvas.getContext("2d");
+
+  let audioCtx = null;
+  let soundEnabled = false;
+  let rafId = null;
+  let warpSpeed = 2;
+  let w = 0, h = 0;
+
+  const soundBtn = $("#soundBtn");
+  const introCore = $("#introCore");
+  const counter = $("#counter");
+  const statusText = $("#statusText");
+  const barFill = $("#barFill");
+  const shockwave = $("#shockwave");
+  const nameWrap = $("#nameWrap");
+  const nameText = $("#nameText");
+  const huds = document.querySelectorAll("#loader .hud-corner");
+
+  function initAudio() {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+  }
+
+  soundBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    initAudio();
+    soundEnabled = !soundEnabled;
+    soundBtn.textContent = soundEnabled ? "Sound: On" : "Sound: Off";
+  });
+
+  function playTick(freq) {
+    if (!soundEnabled || !audioCtx) return;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    gain.gain.setValueAtTime(0.025, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.04);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 0.04);
+  }
+
+  function playBassDrop() {
+    if (!soundEnabled || !audioCtx) return;
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.frequency.setValueAtTime(135, now);
+    osc.frequency.exponentialRampToValueAtTime(34, now + 0.7);
+    gain.gain.setValueAtTime(0.35, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.9);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 0.9);
+  }
+
+  const stars = [];
+  const sparks = [];
+
+  function resize() {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+  }
+  window.addEventListener("resize", resize);
+  resize();
+
+  for (let i = 0; i < 65; i++) {
+    stars.push({
+      x: (Math.random() - 0.5) * w * 2,
+      y: (Math.random() - 0.5) * h * 2,
+      z: Math.random() * w
+    });
+  }
+
+  function spawnBurst() {
+    const colors = ["#00f2ff", "#ff007f", "#7000ff", "#00ff88"];
+    for (let i = 0; i < 45; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const s = Math.random() * 9 + 2.5;
+      sparks.push({
+        x: w / 2,
+        y: h / 2,
+        vx: Math.cos(a) * s,
+        vy: Math.sin(a) * s,
+        life: 1,
+        color: colors[i % colors.length]
+      });
+    }
+  }
+
+  function loop() {
+    ctx.clearRect(0, 0, w, h);
+    const cx = w / 2, cy = h / 2;
+
+    ctx.fillStyle = "rgba(180, 240, 255, 0.75)";
+    for (let i = 0; i < stars.length; i++) {
+      const st = stars[i];
+      st.z -= warpSpeed;
+      if (st.z <= 1) {
+        st.x = (Math.random() - 0.5) * w * 2;
+        st.y = (Math.random() - 0.5) * h * 2;
+        st.z = w;
+      }
+      const k = 128 / st.z;
+      const px = st.x * k + cx;
+      const py = st.y * k + cy;
+      if (px >= 0 && px <= w && py >= 0 && py <= h) {
+        const size = Math.min(2.6, (1 - st.z / w) * 2.8);
+        ctx.fillRect(px, py, size, size);
+      }
+    }
+
+    for (let i = sparks.length - 1; i >= 0; i--) {
+      const sp = sparks[i];
+      sp.x += sp.vx;
+      sp.y += sp.vy;
+      sp.vx *= 0.95;
+      sp.vy *= 0.95;
+      sp.life -= 0.024;
+      if (sp.life <= 0) {
+        sparks.splice(i, 1);
+        continue;
+      }
+      ctx.globalAlpha = sp.life;
+      ctx.fillStyle = sp.color;
+      ctx.fillRect(sp.x, sp.y, 3, 3);
+    }
+    ctx.globalAlpha = 1;
+
+    rafId = requestAnimationFrame(loop);
+  }
+  loop();
+
+  function scrambleName() {
+    const finalWord = "MOHAMED";
+    const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+    let it = 0;
+    const iv = setInterval(() => {
+      nameText.textContent = finalWord
+        .split("")
+        .map((c, i) => (i < it ? finalWord[i] : chars[Math.floor(Math.random() * chars.length)]))
+        .join("");
+      if (it >= finalWord.length) clearInterval(iv);
+      it += 0.45;
+    }, 40);
+  }
+
+  function startSequence() {
+    huds.forEach(el => el.classList.add("show"));
+    warpSpeed = 3.5;
+    let progress = 0;
+    introCore.classList.add("active");
+
+    const timer = setInterval(() => {
+      progress += 4;
+      if (progress > 40 && progress < 80) {
+        statusText.textContent = "ALIGNING CORE";
+        warpSpeed = 11;
+      } else if (progress >= 80 && progress < 100) {
+        statusText.textContent = "WARP ENGAGED";
+        warpSpeed = 24;
+      }
+      if (progress >= 100) {
+        clearInterval(timer);
+        statusText.textContent = "ACCESS GRANTED";
+        counter.textContent = "100%";
+        barFill.style.width = "100%";
+        setTimeout(launchHero, 280);
+        return;
+      }
+      counter.textContent = String(progress).padStart(2, "0") + "%";
+      barFill.style.width = progress + "%";
+      playTick(400 + progress * 4);
+    }, 45);
+  }
+
+  function launchHero() {
+    introCore.classList.remove("active");
+    warpSpeed = 32;
+
+    setTimeout(() => {
+      playBassDrop();
+      spawnBurst();
+      shockwave.classList.add("boom");
+      nameWrap.classList.add("show");
+      scrambleName();
+      setTimeout(() => { warpSpeed = 1.6; }, 800);
+    }, 180);
+
+    setTimeout(() => {
+      loader.classList.add("hide");
+      setTimeout(() => {
+        if (rafId) cancelAnimationFrame(rafId);
+      }, 750);
+    }, 3300);
+  }
+
+  window.addEventListener("load", () => {
+    setTimeout(startSequence, 150);
+  });
+})();
 
 /* =========================================================
    Header scroll + Back to top
