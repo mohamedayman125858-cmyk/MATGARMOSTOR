@@ -57,7 +57,7 @@ a{color:inherit;text-decoration:none}
   cursor:pointer;font-family:inherit;
 }
 .intro-stage{
-  position:relative;z-index:4;width:100%;height:100%;
+  position:relative;z-index:6;width:100%;height:100%;
   display:flex;flex-direction:column;justify-content:center;align-items:center;
 }
 .intro-core{
@@ -104,21 +104,24 @@ a{color:inherit;text-decoration:none}
   100%{transform:translate(-50%,-50%) scale(55);opacity:0}
 }
 .name-wrap{
-  position:absolute;display:flex;flex-direction:column;align-items:center;gap:10px;
+  position:relative;z-index:7;
+  display:flex;flex-direction:column;align-items:center;gap:10px;
   opacity:0;pointer-events:none;will-change:transform,opacity;
 }
 .name-wrap.show{animation:heroLifecycle 3.2s cubic-bezier(.22,1,.36,1) forwards}
 .neon-name{
   font-size:clamp(3rem,12vw,8.5rem);font-weight:900;
   letter-spacing:.12em;padding-left:.12em;text-transform:uppercase;
+  color:#00f2ff;
   background:linear-gradient(90deg,#ff007f,#00f2ff,#ffffff,#7000ff,#00ff88,#ff007f);
-  background-size:300% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
-  text-shadow:0 0 28px rgba(0,242,255,.25);
+  background-size:300% auto;-webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;
+  text-shadow:0 0 28px rgba(0,242,255,.45);
   animation:gradientFlow 3s linear infinite;
 }
 .sub-title{
   font-size:clamp(.7rem,1.8vw,.95rem);letter-spacing:.6em;padding-left:.6em;
-  color:rgba(255,255,255,.72);text-transform:uppercase;
+  color:rgba(255,255,255,.78);text-transform:uppercase;
 }
 @keyframes heroLifecycle{
   0%{opacity:0;transform:scale(.7)}
