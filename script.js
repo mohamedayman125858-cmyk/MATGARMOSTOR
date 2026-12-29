@@ -1,82 +1,72 @@
 /* =========================================================
-   بيانات المنتجات — 60 منتج مع صور
+   بيانات المنتجات — آيفونات بكل أنواعها وإصداراتها
+   (مربوطة بالصور الـ 4 اللي اتولدت + مسارات منظمة لباقي الموديلات)
    ========================================================= */
+const IMG_IP16_DESERT = "images/iphone-16-pro-max-desert.jpg";   //[cite: 1]
+const IMG_IP15_NATURAL = "images/iphone-15-pro-max-natural.jpg"; //[cite: 2]
+const IMG_IP14_PURPLE = "images/iphone-14-pro-max-purple.jpg";   //[cite: 3]
+const IMG_IP13_SIERRA = "images/iphone-13-pro-max-sierra.jpg";   //[cite: 4]
+
 const PRODUCTS = [
-  // ===== ساعات =====
-  {id:1,  name:"ساعة ذهبية كلاسيك", cat:"ساعات", price:4500, img:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&q=80", desc:"ساعة أنيقة بتصميم فاخر", badge:"الأكثر مبيعًا"},
-  {id:2,  name:"ساعة رياضية أنيقة",  cat:"ساعات", price:2800, img:"https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=600&q=80", desc:"مقاومة للماء بتصميم عصري"},
-  {id:3,  name:"ساعة جلد بني",       cat:"ساعات", price:3200, img:"https://images.unsplash.com/photo-1547996160-81dfa63595aa?w=600&q=80", desc:"سوار جلد طبيعي فاخر"},
-  {id:4,  name:"ساعة ذكية عصرية",    cat:"ساعات", price:5500, img:"https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=600&q=80", desc:"شاشة AMOLED وبطارية طويلة", badge:"جديد"},
-  {id:5,  name:"ساعة مينا سوداء",    cat:"ساعات", price:3900, img:"https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?w=600&q=80", desc:"تصميم كلاسيكي أنيق"},
-  {id:6,  name:"ساعة كرونوغراف",     cat:"ساعات", price:6200, img:"https://images.unsplash.com/photo-1539874754764-5a96559165b0?w=600&q=80", desc:"ثلاث عدادات بدقة عالية"},
-  {id:7,  name:"ساعة نحيفة نسائية",  cat:"ساعات", price:2500, img:"https://images.unsplash.com/photo-1508057198894-247b23fe5ade?w=600&q=80", desc:"خفيفة وأنيقة على المعصم"},
-  {id:8,  name:"ساعة غواص ذهبية",    cat:"ساعات", price:7800, img:"https://images.unsplash.com/photo-1526045431048-f857369baa09?w=600&q=80", desc:"مقاومة للضغط حتى 200م"},
+  // ===== سلسلة iPhone 16 =====
+  {id:1,  name:"iPhone 16 Pro Max 1TB",   cat:"iPhone 16", price:85000, img:IMG_IP16_DESERT, desc:"تيتانيوم صحراوي - شريحة A18 Pro - كاميرا 48MP", badge:"الأكثر مبيعًا"},
+  {id:2,  name:"iPhone 16 Pro Max 512GB", cat:"iPhone 16", price:76000, img:"images/iphone-16-pro-max-black.jpg",  desc:"تيتانيوم أسود - شاشة 6.9 بوصة ProMotion", badge:"جديد"},
+  {id:3,  name:"iPhone 16 Pro Max 256GB", cat:"iPhone 16", price:69000, img:"images/iphone-16-pro-max-natural.jpg", desc:"تيتانيوم طبيعي - زر تحكم الكاميرا الجديد"},
+  {id:4,  name:"iPhone 16 Pro 512GB",     cat:"iPhone 16", price:66000, img:"images/iphone-16-pro-white.jpg",      desc:"تيتانيوم أبيض - أداء فائق وتصوير 4K 120fps"},
+  {id:5,  name:"iPhone 16 Pro 256GB",     cat:"iPhone 16", price:59500, img:"images/iphone-16-pro-black.jpg",      desc:"تيتانيوم أسود - شاشة 6.3 بوصة Super Retina"},
+  {id:6,  name:"iPhone 16 Pro 128GB",     cat:"iPhone 16", price:54000, img:"images/iphone-16-pro-natural.jpg",    desc:"تيتانيوم طبيعي - بطارية تدوم طوال اليوم"},
+  {id:7,  name:"iPhone 16 Plus 256GB",    cat:"iPhone 16", price:51000, img:"images/iphone-16-plus-ultramarine.jpg", desc:"أزرق بحري - شاشة 6.7 بوصة - شريحة A18"},
+  {id:8,  name:"iPhone 16 Plus 128GB",    cat:"iPhone 16", price:46500, img:"images/iphone-16-plus-pink.jpg",      desc:"وردي - تصميم أنيق وأداء سريع"},
+  {id:9,  name:"iPhone 16 256GB",         cat:"iPhone 16", price:45500, img:"images/iphone-16-teal.jpg",           desc:"أخضر زمردي - زر الإجراءات الذكي"},
+  {id:10, name:"iPhone 16 128GB",         cat:"iPhone 16", price:41000, img:"images/iphone-16-black.jpg",          desc:"أسود - دعم Apple Intelligence"},
 
-  // ===== عطور =====
-  {id:9,  name:"عطر الطاووس الملكي", cat:"عطور",  price:1200, img:"https://images.unsplash.com/photo-1541643600914-78b084683601?w=600&q=80", desc:"عطر شرقي بثبات طويل", badge:"الأكثر مبيعًا"},
-  {id:10, name:"عطر ورد المساء",     cat:"عطور",  price:950,  img:"https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=600&q=80", desc:"مزيج زهري ناعم"},
-  {id:11, name:"عطر عود فاخر",       cat:"عطور",  price:1800, img:"https://images.unsplash.com/photo-1587017539504-67cfbddac569?w=600&q=80", desc:"عود أصلي برائحة غنية"},
-  {id:12, name:"عطر مسك أبيض",       cat:"عطور",  price:750,  img:"https://images.unsplash.com/photo-1594035910387-fea47794261f?w=600&q=80", desc:"نقاء ونعومة تدوم"},
-  {id:13, name:"عطر فانيليا دافئ",   cat:"عطور",  price:680,  img:"https://images.unsplash.com/photo-1557170334-a9632e77c6e4?w=600&q=80", desc:"حلاوة دافئة للمساء"},
-  {id:14, name:"عطر حمضيات منعش",    cat:"عطور",  price:620,  img:"https://images.unsplash.com/photo-1615634260167-c8cdede054de?w=600&q=80", desc:"انتعاش صباحي رائع"},
-  {id:15, name:"عطر خشبي رجالي",     cat:"عطور",  price:1100, img:"https://images.unsplash.com/photo-1523293182086-7651a899d37f?w=600&q=80", desc:"رائحة رجولية جذابة"},
-  {id:16, name:"عطر زهري نسائي",     cat:"عطور",  price:890,  img:"https://images.unsplash.com/photo-1588405748880-12d1d2a59f75?w=600&q=80", desc:"أنوثة ونعومة"},
+  // ===== سلسلة iPhone 15 =====
+  {id:11, name:"iPhone 15 Pro Max 512GB", cat:"iPhone 15", price:64000, img:IMG_IP15_NATURAL, desc:"تيتانيوم طبيعي - تقريب بصري 5x", badge:"الأكثر مبيعًا"},
+  {id:12, name:"iPhone 15 Pro Max 256GB", cat:"iPhone 15", price:58000, img:"images/iphone-15-pro-max-blue.jpg",    desc:"تيتانيوم أزرق - شريحة A17 Pro - منفذ USB-C"},
+  {id:13, name:"iPhone 15 Pro 256GB",     cat:"iPhone 15", price:51000, img:"images/iphone-15-pro-black.jpg",       desc:"تيتانيوم أسود - إطار خفيف وفائق المتانة"},
+  {id:14, name:"iPhone 15 Pro 128GB",     cat:"iPhone 15", price:46500, img:"images/iphone-15-pro-white.jpg",       desc:"تيتانيوم أبيض - شاشة 120Hz ProMotion"},
+  {id:15, name:"iPhone 15 Plus 256GB",    cat:"iPhone 15", price:44000, img:"images/iphone-15-plus-pink.jpg",       desc:"وردي - Dynamic Island - كاميرا 48MP"},
+  {id:16, name:"iPhone 15 Plus 128GB",    cat:"iPhone 15", price:39500, img:"images/iphone-15-plus-yellow.jpg",     desc:"أصفر فاتح - بطارية عملاقة وشاشة كبيرة"},
+  {id:17, name:"iPhone 15 256GB",         cat:"iPhone 15", price:38500, img:"images/iphone-15-blue.jpg",            desc:"أزرق - زجاج خلفي مصقول بالألوان"},
+  {id:18, name:"iPhone 15 128GB",         cat:"iPhone 15", price:34500, img:"images/iphone-15-black.jpg",           desc:"أسود - شريحة A16 Bionic القوية"},
 
-  // ===== إكسسوارات =====
-  {id:17, name:"نظارة شمسية ذهبية",  cat:"إكسسوارات", price:850,  img:"https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=600&q=80", desc:"حماية UV400 بإطار فاخر"},
-  {id:18, name:"محفظة جلد طبيعي",    cat:"إكسسوارات", price:600,  img:"https://images.unsplash.com/photo-1627123424574-724758594e93?w=600&q=80", desc:"جلد أصلي بتشطيب يدوي"},
-  {id:19, name:"حزام جلد فاخر",      cat:"إكسسوارات", price:450,  img:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&q=80", desc:"إبزيم معدني بتصميم راقٍ"},
-  {id:20, name:"نظارة قراءة أنيقة",  cat:"إكسسوارات", price:380,  img:"https://images.unsplash.com/photo-1574258495973-f010dfbb5371?w=600&q=80", desc:"عدسات مريحة وإطار خفيف"},
-  {id:21, name:"ولاعة معدنية",       cat:"إكسسوارات", price:320,  img:"https://images.unsplash.com/photo-1601758228041-f3b2795255f1?w=600&q=80", desc:"تصميم فاخر بلمسة ذهبية"},
-  {id:22, name:"قلم حبر فاخر",       cat:"إكسسوارات", price:550,  img:"https://images.unsplash.com/photo-1585336261022-680e295ce3fe?w=600&q=80", desc:"كتابة سلسة ومظهر راقٍ"},
-  {id:23, name:"مفتاح سيارة جلد",    cat:"إكسسوارات", price:280,  img:"https://images.unsplash.com/photo-1582139329536-e7284fece509?w=600&q=80", desc:"حماية أنيقة للمفتاح"},
-  {id:24, name:"وشاح حريري",         cat:"إكسسوارات", price:420,  img:"https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=600&q=80", desc:"حرير ناعم بألوان راقية"},
+  // ===== سلسلة iPhone 14 =====
+  {id:19, name:"iPhone 14 Pro Max 256GB", cat:"iPhone 14", price:48000, img:IMG_IP14_PURPLE, desc:"بنفسجي عميق - شاشة Always-On", badge:"عرض خاص"},
+  {id:20, name:"iPhone 14 Pro Max 128GB", cat:"iPhone 14", price:44000, img:"images/iphone-14-pro-max-gold.jpg",   desc:"ذهبي - كاميرا 48MP وتصوير سينمائي"},
+  {id:21, name:"iPhone 14 Pro 256GB",     cat:"iPhone 14", price:42000, img:"images/iphone-14-pro-black.jpg",      desc:"أسود فلكي - Dynamic Island"},
+  {id:22, name:"iPhone 14 Pro 128GB",     cat:"iPhone 14", price:38500, img:"images/iphone-14-pro-silver.jpg",     desc:"فضي - شاشة Super Retina XDR"},
+  {id:23, name:"iPhone 14 Plus 128GB",    cat:"iPhone 14", price:32500, img:"images/iphone-14-plus-blue.jpg",      desc:"أزرق - بطارية هي الأفضل في فئتها"},
+  {id:24, name:"iPhone 14 256GB",         cat:"iPhone 14", price:31000, img:"images/iphone-14-purple.jpg",         desc:"أرجواني - ميزة اكتشاف الحوادث"},
+  {id:25, name:"iPhone 14 128GB",         cat:"iPhone 14", price:28000, img:"images/iphone-14-starlight.jpg",      desc:"أبيض ستارلايت - أداء ثابت وكاميرا رائعة"},
 
-  // ===== حقائب =====
-  {id:25, name:"حقيبة يد فاخرة",     cat:"حقائب", price:2300, img:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600&q=80", desc:"تصميم عصري وخامات ممتازة"},
-  {id:26, name:"حقيبة ظهر جلد",      cat:"حقائب", price:1400, img:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&q=80", desc:"مساحة واسعة وتصميم أنيق"},
-  {id:27, name:"حقيبة كروس صغيرة",   cat:"حقائب", price:950,  img:"https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600&q=80", desc:"عملية وأنيقة للتنقل"},
-  {id:28, name:"حقيبة سفر كبيرة",    cat:"حقائب", price:3100, img:"https://images.unsplash.com/photo-1565026057447-bc90a3dceb87?w=600&q=80", desc:"عجلات صامتة وقفل آمن"},
-  {id:29, name:"حقيبة لابتوب",       cat:"حقائب", price:1200, img:"https://images.unsplash.com/photo-1547949003-9792a18a2601?w=600&q=80", desc:"حماية ممتازة للجهاز"},
-  {id:30, name:"حقيبة كتف كلاسيك",   cat:"حقائب", price:1750, img:"https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=600&q=80", desc:"تصميم خالد يناسب كل الإطلالات"},
-  {id:31, name:"حقيبة رياضية",       cat:"حقائب", price:800,  img:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&q=80", desc:"خفيفة ومتينة للتمرين"},
-  {id:32, name:"حقيبة يد سهرة",      cat:"حقائب", price:2100, img:"https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?w=600&q=80", desc:"لمعة أنيقة للمناسبات"},
+  // ===== سلسلة iPhone 13 =====
+  {id:26, name:"iPhone 13 Pro Max 256GB", cat:"iPhone 13", price:37500, img:IMG_IP13_SIERRA, desc:"أزرق سييرا - شاشة 120Hz وبطارية ممتازة", badge:"الأكثر طلبًا"},
+  {id:27, name:"iPhone 13 Pro Max 128GB", cat:"iPhone 13", price:34000, img:"images/iphone-13-pro-max-graphite.jpg",    desc:"جرافيت - ثلاث كاميرات احترافية"},
+  {id:28, name:"iPhone 13 Pro 256GB",     cat:"iPhone 13", price:32500, img:"images/iphone-13-pro-alpine-green.jpg",    desc:"أخضر ألبيني - تصوير ماكرو فائق الدقة"},
+  {id:29, name:"iPhone 13 Pro 128GB",     cat:"iPhone 13", price:29500, img:"images/iphone-13-pro-gold.jpg",            desc:"ذهبي - شريحة A15 Bionic بخمس أنوية رسومية"},
+  {id:30, name:"iPhone 13 256GB",         cat:"iPhone 13", price:26500, img:"images/iphone-13-midnight.jpg",            desc:"ميدنايت - تصميم مدمج وكاميرا مزدوجة قطرية"},
+  {id:31, name:"iPhone 13 128GB",         cat:"iPhone 13", price:23500, img:"images/iphone-13-pink.jpg",                desc:"وردي - شاشة OLED ساطعة وبطارية محسنة"},
+  {id:32, name:"iPhone 13 mini 128GB",    cat:"iPhone 13", price:21500, img:"images/iphone-13-mini-blue.jpg",           desc:"أزرق - حجم صغير عملي بأداء فلاجشيب"},
 
-  // ===== مجوهرات =====
-  {id:33, name:"قلادة ذهبية",        cat:"مجوهرات", price:1800, img:"https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=600&q=80", desc:"ذهب عيار 18 بقفل آمن"},
-  {id:34, name:"خاتم ألماس",         cat:"مجوهرات", price:5200, img:"https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=600&q=80", desc:"ألماس طبيعي بلمعة ساحرة", badge:"حصري"},
-  {id:35, name:"أسورة فضية",         cat:"مجوهرات", price:700,  img:"https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=600&q=80", desc:"فضة عيار 925"},
-  {id:36, name:"أقراط لؤلؤ",         cat:"مجوهرات", price:1100, img:"https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=600&q=80", desc:"لؤلؤ طبيعي أنيق"},
-  {id:37, name:"سلسلة رقبة رقيقة",   cat:"مجوهرات", price:650,  img:"https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=600&q=80", desc:"تصميم بسيط وراقٍ"},
-  {id:38, name:"خاتم زواج ذهبي",     cat:"مجوهرات", price:4800, img:"https://images.unsplash.com/photo-1603561591411-07134e71a2a9?w=600&q=80", desc:"تصميم كلاسيكي خالد"},
-  {id:39, name:"أسورة ذهبية",        cat:"مجوهرات", price:2600, img:"https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=600&q=80", desc:"لمعة ذهبية جذابة"},
-  {id:40, name:"دبوس ربطة عنق",      cat:"مجوهرات", price:380,  img:"https://images.unsplash.com/photo-1598532163257-ae3c6b2524b6?w=600&q=80", desc:"لمسة رسمية أنيقة"},
+  // ===== سلسلة iPhone 12 =====
+  {id:33, name:"iPhone 12 Pro Max 256GB", cat:"iPhone 12", price:27500, img:"images/iphone-12-pro-max-pacific-blue.jpg", desc:"أزرق باسيفيك - حساس LiDAR وتصميم مسطح"},
+  {id:34, name:"iPhone 12 Pro 128GB",     cat:"iPhone 12", price:23000, img:"images/iphone-12-pro-graphite.jpg",         desc:"جرافيت - دعم 5G وشحن MagSafe"},
+  {id:35, name:"iPhone 12 128GB",         cat:"iPhone 12", price:18500, img:"images/iphone-12-black.jpg",                desc:"أسود - شاشة Ceramic Shield متينة"},
+  {id:36, name:"iPhone 12 64GB",          cat:"iPhone 12", price:16500, img:"images/iphone-12-white.jpg",                desc:"أبيض - شريحة A14 Bionic"},
+  {id:37, name:"iPhone 12 mini 128GB",    cat:"iPhone 12", price:15500, img:"images/iphone-12-mini-green.jpg",           desc:"أخضر - خفيف الوزن وسهل الاستخدام بيد واحدة"},
 
-  // ===== أحذية =====
-  {id:41, name:"حذاء جلد رسمي",      cat:"أحذية", price:1900, img:"https://images.unsplash.com/photo-1614252369475-531eba835eb1?w=600&q=80", desc:"جلد طبيعي مريح"},
-  {id:42, name:"حذاء رياضي عصري",    cat:"أحذية", price:1500, img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80", desc:"خفيف ومريح للاستخدام اليومي"},
-  {id:43, name:"كعب عالي أنيق",      cat:"أحذية", price:1700, img:"https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=600&q=80", desc:"تصميم راقٍ للمناسبات"},
-  {id:44, name:"حذاء لوفر",          cat:"أحذية", price:1300, img:"https://images.unsplash.com/photo-1533867617858-e7b97e060509?w=600&q=80", desc:"سهل اللبس وأنيق"},
-  {id:45, name:"بوت جلد",            cat:"أحذية", price:2200, img:"https://images.unsplash.com/photo-1608256246200-53e635b5b65f?w=600&q=80", desc:"متين ودافئ للشتاء"},
-  {id:46, name:"صندل جلدي",          cat:"أحذية", price:900,  img:"https://images.unsplash.com/photo-1603487742131-4160ec999306?w=600&q=80", desc:"خفيف للصيف"},
-  {id:47, name:"حذاء رسمي أسود",     cat:"أحذية", price:2100, img:"https://images.unsplash.com/photo-1614252369475-531eba835eb1?w=600&q=80", desc:"لمسة رسمية مثالية"},
-  {id:48, name:"حذاء نسائي مسطح",    cat:"أحذية", price:1100, img:"https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=600&q=80", desc:"مريح وخفيف"},
+  // ===== سلسلة iPhone 11 =====
+  {id:38, name:"iPhone 11 Pro Max 256GB", cat:"iPhone 11", price:20500, img:"images/iphone-11-pro-max-midnight-green.jpg", desc:"أخضر داكن - بطارية ممتازة وثلاث كاميرات"},
+  {id:39, name:"iPhone 11 Pro 64GB",      cat:"iPhone 11", price:17000, img:"images/iphone-11-pro-space-gray.jpg",         desc:"رمادي فلكي - شاشة Super Retina XDR"},
+  {id:40, name:"iPhone 11 128GB",         cat:"iPhone 11", price:14500, img:"images/iphone-11-white.jpg",                  desc:"أبيض - أفضل قيمة مقابل سعر", badge:"اقتصادي"},
+  {id:41, name:"iPhone 11 64GB",          cat:"iPhone 11", price:12800, img:"images/iphone-11-black.jpg",                  desc:"أسود - كاميرا بزاوية فائقة الاتساع"},
 
-  // ===== عناية =====
-  {id:49, name:"طقم عناية بالبشرة",  cat:"عناية", price:800,  img:"https://images.unsplash.com/photo-1556228720-195a672e8a03?w=600&q=80", desc:"خطوات كاملة لبشرة نضرة"},
-  {id:50, name:"كريم مرطب فاخر",     cat:"عناية", price:450,  img:"https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=600&q=80", desc:"ترطيب عميق يدوم"},
-  {id:51, name:"زيت شعر مغذي",       cat:"عناية", price:380,  img:"https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=600&q=80", desc:"لمعان وقوة للشعر"},
-  {id:52, name:"عطر جسم فاخر",       cat:"عناية", price:320,  img:"https://images.unsplash.com/photo-1600857062241-98e5dba7f214?w=600&q=80", desc:"رائحة منعشة تدوم"},
-  {id:53, name:"طقم هدايا عناية",    cat:"عناية", price:1100, img:"https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=600&q=80", desc:"هدية مثالية لمن تحب"},
-  {id:54, name:"مقشر جسم طبيعي",     cat:"عناية", price:280,  img:"https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=600&q=80", desc:"نعومة طبيعية"},
-  {id:55, name:"ماسك وجه فاخر",      cat:"عناية", price:350,  img:"https://images.unsplash.com/photo-1596755389378-c31d21fd1273?w=600&q=80", desc:"تنظيف عميق ونضارة"},
-  {id:56, name:"زيت عطري للجسم",     cat:"عناية", price:400,  img:"https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=600&q=80", desc:"استرخاء وتهدئة"},
-
-  // ===== ديكور =====
-  {id:57, name:"مصباح طاولة فاخر",   cat:"ديكور", price:1300, img:"https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=600&q=80", desc:"إضاءة دافئة وتصميم أنيق"},
-  {id:58, name:"مزهرية سيراميك",     cat:"ديكور", price:550,  img:"https://images.unsplash.com/photo-1578500494198-246f612d3b3d?w=600&q=80", desc:"لمسة فنية للمنزل"},
-  {id:59, name:"ساعة حائط كلاسيك",   cat:"ديكور", price:700,  img:"https://images.unsplash.com/photo-1563861826100-9cb868fdbe1c?w=600&q=80", desc:"تصميم خالد هادئ"},
-  {id:60, name:"لوحة فنية مؤطرة",    cat:"ديكور", price:900,  img:"https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=600&q=80", desc:"لمسة فنية لجدرانك"},
+  // ===== إصدارات SE & X =====
+  {id:42, name:"iPhone SE (3rd Gen) 128GB", cat:"SE & X", price:15000, img:"images/iphone-se-3-midnight.jpg",  desc:"ميدنايت - شريحة A15 Bionic وبصمة Touch ID"},
+  {id:43, name:"iPhone XS Max 256GB",       cat:"SE & X", price:13500, img:"images/iphone-xs-max-gold.jpg",    desc:"ذهبي - شاشة OLED كبيرة 6.5 بوصة"},
+  {id:44, name:"iPhone XS 64GB",            cat:"SE & X", price:10800, img:"images/iphone-xs-silver.jpg",      desc:"فضي - إطار ستانلس ستيل أنيق"},
+  {id:45, name:"iPhone XR 128GB",           cat:"SE & X", price:10200, img:"images/iphone-xr-blue.jpg",        desc:"أزرق - بطارية ممتازة وشاشة Liquid Retina"},
+  {id:46, name:"iPhone X 64GB",             cat:"SE & X", price:9500,  img:"images/iphone-x-space-gray.jpg",   desc:"رمادي فلكي - بداية جيل Face ID الكلاسيكي"}
 ];
 
 /* =========================================================
@@ -349,7 +339,7 @@ function renderFilters(){
 function filtered(){
   return PRODUCTS.filter(p => {
     const okCat = activeCat === "الكل" || p.cat === activeCat;
-    const okSearch = p.name.includes(searchTerm) || p.desc.includes(searchTerm);
+    const okSearch = p.name.toLowerCase().includes(searchTerm.toLowerCase()) || p.desc.toLowerCase().includes(searchTerm.toLowerCase());
     return okCat && okSearch;
   });
 }
