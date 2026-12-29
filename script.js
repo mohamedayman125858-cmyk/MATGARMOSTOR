@@ -7,6 +7,8 @@ const IMG_IP15_NATURAL = "images/iphone-15-pro-max-natural.jpg"; //[cite: 2]
 const IMG_IP14_PURPLE = "images/iphone-14-pro-max-purple.jpg";   //[cite: 3]
 const IMG_IP13_SIERRA = "images/iphone-13-pro-max-sierra.jpg";   //[cite: 4]
 
+const WHATSAPP_PHONE = "201144082016";
+
 const PRODUCTS = [
   // ===== سلسلة iPhone 16 =====
   {id:1,  name:"iPhone 16 Pro Max 1TB",   cat:"iPhone 16", price:85000, img:IMG_IP16_DESERT, desc:"تيتانيوم صحراوي - شريحة A18 Pro - كاميرا 48MP", badge:"الأكثر مبيعًا"},
@@ -507,11 +509,27 @@ function closeCart(){
   overlay.classList.remove("open");
 }
 
+function buildWhatsAppOrderMessage(){
+  const lines = [
+    "مرحبا، أرغب في إتمام طلب شراء من متجر الطاووس:",
+    ""
+  ];
+  cart.forEach((it, idx) => {
+    const p = PRODUCTS.find(x => x.id === it.id);
+    if(!p) return;
+    lines.push(`${idx + 1}. ${p.name} × ${it.qty} = ${(p.price * it.qty).toLocaleString()} ج.م`);
+  });
+  lines.push("", `الإجمالي الكلي: ${cartTotalPrice().toLocaleString()} ج.م`);
+  return lines.join("\n");
+}
+
 $("#checkoutBtn").addEventListener("click", () => {
   if(!cart.length){
     showToast("⚠️ السلة فارغة");
     return;
   }
+  const waUrl = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(buildWhatsAppOrderMessage())}`;
+  window.open(waUrl, "_blank", "noopener,noreferrer");
   showToast("🎉 تم تأكيد طلبك! شكرًا لتسوقك من الطاووس");
   cart = [];
   saveCart();
