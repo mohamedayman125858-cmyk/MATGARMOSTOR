@@ -233,7 +233,7 @@ const toast = $("#toast");
   loop();
 
   function scrambleName() {
-    const finalWord = "MOHAMED";
+    const finalWord = "El Tawous ";
     const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
     let it = 0;
     const iv = setInterval(() => {
