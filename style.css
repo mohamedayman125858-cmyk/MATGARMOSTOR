@@ -316,6 +316,7 @@ header.scrolled .nav{padding:12px 24px}
   transition:transform .35s, border-color .35s, box-shadow .35s;
   position:relative;
   opacity:0;transform:translateY(30px);
+  min-width:0;
 }
 .card.reveal{opacity:1;transform:translateY(0)}
 .card::before{
@@ -325,7 +326,7 @@ header.scrolled .nav{padding:12px 24px}
 }
 .thumb {
   width: 100%;
-  aspect-ratio: 1 / 1;        /* مربع موحد لكل الكروت */
+  aspect-ratio: 1 / 1;
   overflow: hidden;
   border-radius: 18px 18px 0 0;
   background: #111;
@@ -336,15 +337,14 @@ header.scrolled .nav{padding:12px 24px}
 .thumb img {
   width: 100%;
   height: 100%;
-  object-fit: contain;         /* يظهر الموبايل كامل بدون قص */
+  object-fit: contain;
   object-position: center;
-  padding: 10px;               /* مسافة مريحة حوالين الجهاز */
+  padding: 10px;
   transition: transform .4s ease;
 }
 .card:hover .thumb img {
   transform: scale(1.06);
 }
-
 
 .badge{
   position:absolute;top:14px;right:14px;z-index:2;
@@ -504,6 +504,29 @@ footer{
   .footer-inner{grid-template-columns:1fr 1fr}
   .footer-brand{grid-column:1/-1}
 }
-@media(max-width:500px){
+@media(max-width:600px){
   .footer-inner{grid-template-columns:1fr}
+  /* ====== التعديل المهم: كارتين جنب بعض على الموبايل ====== */
+  .section{padding:50px 12px}
+  .grid{
+    grid-template-columns:repeat(2, minmax(0, 1fr));
+    gap:12px;
+  }
+  .card{border-radius:16px}
+  .thumb{border-radius:16px 16px 0 0}
+  .thumb img{padding:6px}
+  .card-body{padding:10px;gap:6px}
+  .card-body .cat{font-size:.6rem;letter-spacing:1px}
+  .card-body h3{font-size:.8rem;line-height:1.35;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .card-body .desc{font-size:.68rem;line-height:1.4;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .price-row{flex-direction:column;align-items:stretch;gap:8px;margin-top:4px}
+  .price{font-size:1rem;text-align:center}
+  .add{font-size:.72rem;padding:7px 10px;width:100%}
+  .badge{font-size:.6rem;padding:4px 9px;top:8px;right:8px}
+  .filters{gap:8px;margin-bottom:26px}
+  .chip{font-size:.75rem;padding:7px 14px}
+  #toTop{bottom:18px;left:18px;width:42px;height:42px}
+  .toast{right:14px;left:14px;bottom:18px;text-align:center}
 }
