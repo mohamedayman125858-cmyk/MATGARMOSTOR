@@ -1,74 +1,78 @@
 /* =========================================================
    بيانات المنتجات — آيفونات بكل أنواعها وإصداراتها
-   (مربوطة بالصور الـ 4 اللي اتولدت + مسارات منظمة لباقي الموديلات)
+   (صور من GSMArena + آلية fallback)
    ========================================================= */
-const IMG_IP16_DESERT = "images/iphone-16-pro-max-desert.jpg";   //[cite: 1]
-const IMG_IP15_NATURAL = "images/iphone-15-pro-max-natural.jpg"; //[cite: 2]
-const IMG_IP14_PURPLE = "images/iphone-14-pro-max-purple.jpg";   //[cite: 3]
-const IMG_IP13_SIERRA = "images/iphone-13-pro-max-sierra.jpg";   //[cite: 4]
+const GSMArena = (model) => `https://fdn2.gsmarena.com/vv/bigpic/${model}.jpg`;
+
+const IMG_IP16_DESERT = GSMArena("apple-iphone-16-pro-max");
+const IMG_IP15_NATURAL = GSMArena("apple-iphone-15-pro-max");
+const IMG_IP14_PURPLE  = GSMArena("apple-iphone-14-pro-max");
+const IMG_IP13_SIERRA  = GSMArena("apple-iphone-13-pro-max");
+
+const FALLBACK_IMG = "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-16-pro-max.jpg";
 
 const WHATSAPP_PHONE = "201144082016";
 
 const PRODUCTS = [
   // ===== سلسلة iPhone 16 =====
   {id:1,  name:"iPhone 16 Pro Max 1TB",   cat:"iPhone 16", price:85000, img:IMG_IP16_DESERT, desc:"تيتانيوم صحراوي - شريحة A18 Pro - كاميرا 48MP", badge:"الأكثر مبيعًا"},
-  {id:2,  name:"iPhone 16 Pro Max 512GB", cat:"iPhone 16", price:76000, img:"images/iphone-16-pro-max-black.jpg",  desc:"تيتانيوم أسود - شاشة 6.9 بوصة ProMotion", badge:"جديد"},
-  {id:3,  name:"iPhone 16 Pro Max 256GB", cat:"iPhone 16", price:69000, img:"images/iphone-16-pro-max-natural.jpg", desc:"تيتانيوم طبيعي - زر تحكم الكاميرا الجديد"},
-  {id:4,  name:"iPhone 16 Pro 512GB",     cat:"iPhone 16", price:66000, img:"images/iphone-16-pro-white.jpg",      desc:"تيتانيوم أبيض - أداء فائق وتصوير 4K 120fps"},
-  {id:5,  name:"iPhone 16 Pro 256GB",     cat:"iPhone 16", price:59500, img:"images/iphone-16-pro-black.jpg",      desc:"تيتانيوم أسود - شاشة 6.3 بوصة Super Retina"},
-  {id:6,  name:"iPhone 16 Pro 128GB",     cat:"iPhone 16", price:54000, img:"images/iphone-16-pro-natural.jpg",    desc:"تيتانيوم طبيعي - بطارية تدوم طوال اليوم"},
-  {id:7,  name:"iPhone 16 Plus 256GB",    cat:"iPhone 16", price:51000, img:"images/iphone-16-plus-ultramarine.jpg", desc:"أزرق بحري - شاشة 6.7 بوصة - شريحة A18"},
-  {id:8,  name:"iPhone 16 Plus 128GB",    cat:"iPhone 16", price:46500, img:"images/iphone-16-plus-pink.jpg",      desc:"وردي - تصميم أنيق وأداء سريع"},
-  {id:9,  name:"iPhone 16 256GB",         cat:"iPhone 16", price:45500, img:"images/iphone-16-teal.jpg",           desc:"أخضر زمردي - زر الإجراءات الذكي"},
-  {id:10, name:"iPhone 16 128GB",         cat:"iPhone 16", price:41000, img:"images/iphone-16-black.jpg",          desc:"أسود - دعم Apple Intelligence"},
+  {id:2,  name:"iPhone 16 Pro Max 512GB", cat:"iPhone 16", price:76000, img:GSMArena("apple-iphone-16-pro-max"), desc:"تيتانيوم أسود - شاشة 6.9 بوصة ProMotion", badge:"جديد"},
+  {id:3,  name:"iPhone 16 Pro Max 256GB", cat:"iPhone 16", price:69000, img:GSMArena("apple-iphone-16-pro-max"), desc:"تيتانيوم طبيعي - زر تحكم الكاميرا الجديد"},
+  {id:4,  name:"iPhone 16 Pro 512GB",     cat:"iPhone 16", price:66000, img:GSMArena("apple-iphone-16-pro"), desc:"تيتانيوم أبيض - أداء فائق وتصوير 4K 120fps"},
+  {id:5,  name:"iPhone 16 Pro 256GB",     cat:"iPhone 16", price:59500, img:GSMArena("apple-iphone-16-pro"), desc:"تيتانيوم أسود - شاشة 6.3 بوصة Super Retina"},
+  {id:6,  name:"iPhone 16 Pro 128GB",     cat:"iPhone 16", price:54000, img:GSMArena("apple-iphone-16-pro"), desc:"تيتانيوم طبيعي - بطارية تدوم طوال اليوم"},
+  {id:7,  name:"iPhone 16 Plus 256GB",    cat:"iPhone 16", price:51000, img:GSMArena("apple-iphone-16-plus"), desc:"أزرق بحري - شاشة 6.7 بوصة - شريحة A18"},
+  {id:8,  name:"iPhone 16 Plus 128GB",    cat:"iPhone 16", price:46500, img:GSMArena("apple-iphone-16-plus"), desc:"وردي - تصميم أنيق وأداء سريع"},
+  {id:9,  name:"iPhone 16 256GB",         cat:"iPhone 16", price:45500, img:GSMArena("apple-iphone-16"), desc:"أخضر زمردي - زر الإجراءات الذكي"},
+  {id:10, name:"iPhone 16 128GB",         cat:"iPhone 16", price:41000, img:GSMArena("apple-iphone-16"), desc:"أسود - دعم Apple Intelligence"},
 
   // ===== سلسلة iPhone 15 =====
   {id:11, name:"iPhone 15 Pro Max 512GB", cat:"iPhone 15", price:64000, img:IMG_IP15_NATURAL, desc:"تيتانيوم طبيعي - تقريب بصري 5x", badge:"الأكثر مبيعًا"},
-  {id:12, name:"iPhone 15 Pro Max 256GB", cat:"iPhone 15", price:58000, img:"images/iphone-15-pro-max-blue.jpg",    desc:"تيتانيوم أزرق - شريحة A17 Pro - منفذ USB-C"},
-  {id:13, name:"iPhone 15 Pro 256GB",     cat:"iPhone 15", price:51000, img:"images/iphone-15-pro-black.jpg",       desc:"تيتانيوم أسود - إطار خفيف وفائق المتانة"},
-  {id:14, name:"iPhone 15 Pro 128GB",     cat:"iPhone 15", price:46500, img:"images/iphone-15-pro-white.jpg",       desc:"تيتانيوم أبيض - شاشة 120Hz ProMotion"},
-  {id:15, name:"iPhone 15 Plus 256GB",    cat:"iPhone 15", price:44000, img:"images/iphone-15-plus-pink.jpg",       desc:"وردي - Dynamic Island - كاميرا 48MP"},
-  {id:16, name:"iPhone 15 Plus 128GB",    cat:"iPhone 15", price:39500, img:"images/iphone-15-plus-yellow.jpg",     desc:"أصفر فاتح - بطارية عملاقة وشاشة كبيرة"},
-  {id:17, name:"iPhone 15 256GB",         cat:"iPhone 15", price:38500, img:"images/iphone-15-blue.jpg",            desc:"أزرق - زجاج خلفي مصقول بالألوان"},
-  {id:18, name:"iPhone 15 128GB",         cat:"iPhone 15", price:34500, img:"images/iphone-15-black.jpg",           desc:"أسود - شريحة A16 Bionic القوية"},
+  {id:12, name:"iPhone 15 Pro Max 256GB", cat:"iPhone 15", price:58000, img:GSMArena("apple-iphone-15-pro-max"), desc:"تيتانيوم أزرق - شريحة A17 Pro - منفذ USB-C"},
+  {id:13, name:"iPhone 15 Pro 256GB",     cat:"iPhone 15", price:51000, img:GSMArena("apple-iphone-15-pro"), desc:"تيتانيوم أسود - إطار خفيف وفائق المتانة"},
+  {id:14, name:"iPhone 15 Pro 128GB",     cat:"iPhone 15", price:46500, img:GSMArena("apple-iphone-15-pro"), desc:"تيتانيوم أبيض - شاشة 120Hz ProMotion"},
+  {id:15, name:"iPhone 15 Plus 256GB",    cat:"iPhone 15", price:44000, img:GSMArena("apple-iphone-15-plus"), desc:"وردي - Dynamic Island - كاميرا 48MP"},
+  {id:16, name:"iPhone 15 Plus 128GB",    cat:"iPhone 15", price:39500, img:GSMArena("apple-iphone-15-plus"), desc:"أصفر فاتح - بطارية عملاقة وشاشة كبيرة"},
+  {id:17, name:"iPhone 15 256GB",         cat:"iPhone 15", price:38500, img:GSMArena("apple-iphone-15"), desc:"أزرق - زجاج خلفي مصقول بالألوان"},
+  {id:18, name:"iPhone 15 128GB",         cat:"iPhone 15", price:34500, img:GSMArena("apple-iphone-15"), desc:"أسود - شريحة A16 Bionic القوية"},
 
   // ===== سلسلة iPhone 14 =====
   {id:19, name:"iPhone 14 Pro Max 256GB", cat:"iPhone 14", price:48000, img:IMG_IP14_PURPLE, desc:"بنفسجي عميق - شاشة Always-On", badge:"عرض خاص"},
-  {id:20, name:"iPhone 14 Pro Max 128GB", cat:"iPhone 14", price:44000, img:"images/iphone-14-pro-max-gold.jpg",   desc:"ذهبي - كاميرا 48MP وتصوير سينمائي"},
-  {id:21, name:"iPhone 14 Pro 256GB",     cat:"iPhone 14", price:42000, img:"images/iphone-14-pro-black.jpg",      desc:"أسود فلكي - Dynamic Island"},
-  {id:22, name:"iPhone 14 Pro 128GB",     cat:"iPhone 14", price:38500, img:"images/iphone-14-pro-silver.jpg",     desc:"فضي - شاشة Super Retina XDR"},
-  {id:23, name:"iPhone 14 Plus 128GB",    cat:"iPhone 14", price:32500, img:"images/iphone-14-plus-blue.jpg",      desc:"أزرق - بطارية هي الأفضل في فئتها"},
-  {id:24, name:"iPhone 14 256GB",         cat:"iPhone 14", price:31000, img:"images/iphone-14-purple.jpg",         desc:"أرجواني - ميزة اكتشاف الحوادث"},
-  {id:25, name:"iPhone 14 128GB",         cat:"iPhone 14", price:28000, img:"images/iphone-14-starlight.jpg",      desc:"أبيض ستارلايت - أداء ثابت وكاميرا رائعة"},
+  {id:20, name:"iPhone 14 Pro Max 128GB", cat:"iPhone 14", price:44000, img:GSMArena("apple-iphone-14-pro-max"), desc:"ذهبي - كاميرا 48MP وتصوير سينمائي"},
+  {id:21, name:"iPhone 14 Pro 256GB",     cat:"iPhone 14", price:42000, img:GSMArena("apple-iphone-14-pro"), desc:"أسود فلكي - Dynamic Island"},
+  {id:22, name:"iPhone 14 Pro 128GB",     cat:"iPhone 14", price:38500, img:GSMArena("apple-iphone-14-pro"), desc:"فضي - شاشة Super Retina XDR"},
+  {id:23, name:"iPhone 14 Plus 128GB",    cat:"iPhone 14", price:32500, img:GSMArena("apple-iphone-14-plus"), desc:"أزرق - بطارية هي الأفضل في فئتها"},
+  {id:24, name:"iPhone 14 256GB",         cat:"iPhone 14", price:31000, img:GSMArena("apple-iphone-14"), desc:"أرجواني - ميزة اكتشاف الحوادث"},
+  {id:25, name:"iPhone 14 128GB",         cat:"iPhone 14", price:28000, img:GSMArena("apple-iphone-14"), desc:"أبيض ستارلايت - أداء ثابت وكاميرا رائعة"},
 
   // ===== سلسلة iPhone 13 =====
   {id:26, name:"iPhone 13 Pro Max 256GB", cat:"iPhone 13", price:37500, img:IMG_IP13_SIERRA, desc:"أزرق سييرا - شاشة 120Hz وبطارية ممتازة", badge:"الأكثر طلبًا"},
-  {id:27, name:"iPhone 13 Pro Max 128GB", cat:"iPhone 13", price:34000, img:"images/iphone-13-pro-max-graphite.jpg",    desc:"جرافيت - ثلاث كاميرات احترافية"},
-  {id:28, name:"iPhone 13 Pro 256GB",     cat:"iPhone 13", price:32500, img:"images/iphone-13-pro-alpine-green.jpg",    desc:"أخضر ألبيني - تصوير ماكرو فائق الدقة"},
-  {id:29, name:"iPhone 13 Pro 128GB",     cat:"iPhone 13", price:29500, img:"images/iphone-13-pro-gold.jpg",            desc:"ذهبي - شريحة A15 Bionic بخمس أنوية رسومية"},
-  {id:30, name:"iPhone 13 256GB",         cat:"iPhone 13", price:26500, img:"images/iphone-13-midnight.jpg",            desc:"ميدنايت - تصميم مدمج وكاميرا مزدوجة قطرية"},
-  {id:31, name:"iPhone 13 128GB",         cat:"iPhone 13", price:23500, img:"images/iphone-13-pink.jpg",                desc:"وردي - شاشة OLED ساطعة وبطارية محسنة"},
-  {id:32, name:"iPhone 13 mini 128GB",    cat:"iPhone 13", price:21500, img:"images/iphone-13-mini-blue.jpg",           desc:"أزرق - حجم صغير عملي بأداء فلاجشيب"},
+  {id:27, name:"iPhone 13 Pro Max 128GB", cat:"iPhone 13", price:34000, img:GSMArena("apple-iphone-13-pro-max"), desc:"جرافيت - ثلاث كاميرات احترافية"},
+  {id:28, name:"iPhone 13 Pro 256GB",     cat:"iPhone 13", price:32500, img:GSMArena("apple-iphone-13-pro"), desc:"أخضر ألبيني - تصوير ماكرو فائق الدقة"},
+  {id:29, name:"iPhone 13 Pro 128GB",     cat:"iPhone 13", price:29500, img:GSMArena("apple-iphone-13-pro"), desc:"ذهبي - شريحة A15 Bionic بخمس أنوية رسومية"},
+  {id:30, name:"iPhone 13 256GB",         cat:"iPhone 13", price:26500, img:GSMArena("apple-iphone-13"), desc:"ميدنايت - تصميم مدمج وكاميرا مزدوجة قطرية"},
+  {id:31, name:"iPhone 13 128GB",         cat:"iPhone 13", price:23500, img:GSMArena("apple-iphone-13"), desc:"وردي - شاشة OLED ساطعة وبطارية محسنة"},
+  {id:32, name:"iPhone 13 mini 128GB",    cat:"iPhone 13", price:21500, img:GSMArena("apple-iphone-13-mini"), desc:"أزرق - حجم صغير عملي بأداء فلاجشيب"},
 
   // ===== سلسلة iPhone 12 =====
-  {id:33, name:"iPhone 12 Pro Max 256GB", cat:"iPhone 12", price:27500, img:"images/iphone-12-pro-max-pacific-blue.jpg", desc:"أزرق باسيفيك - حساس LiDAR وتصميم مسطح"},
-  {id:34, name:"iPhone 12 Pro 128GB",     cat:"iPhone 12", price:23000, img:"images/iphone-12-pro-graphite.jpg",         desc:"جرافيت - دعم 5G وشحن MagSafe"},
-  {id:35, name:"iPhone 12 128GB",         cat:"iPhone 12", price:18500, img:"images/iphone-12-black.jpg",                desc:"أسود - شاشة Ceramic Shield متينة"},
-  {id:36, name:"iPhone 12 64GB",          cat:"iPhone 12", price:16500, img:"images/iphone-12-white.jpg",                desc:"أبيض - شريحة A14 Bionic"},
-  {id:37, name:"iPhone 12 mini 128GB",    cat:"iPhone 12", price:15500, img:"images/iphone-12-mini-green.jpg",           desc:"أخضر - خفيف الوزن وسهل الاستخدام بيد واحدة"},
+  {id:33, name:"iPhone 12 Pro Max 256GB", cat:"iPhone 12", price:27500, img:GSMArena("apple-iphone-12-pro-max"), desc:"أزرق باسيفيك - حساس LiDAR وتصميم مسطح"},
+  {id:34, name:"iPhone 12 Pro 128GB",     cat:"iPhone 12", price:23000, img:GSMArena("apple-iphone-12-pro"), desc:"جرافيت - دعم 5G وشحن MagSafe"},
+  {id:35, name:"iPhone 12 128GB",         cat:"iPhone 12", price:18500, img:GSMArena("apple-iphone-12"), desc:"أسود - شاشة Ceramic Shield متينة"},
+  {id:36, name:"iPhone 12 64GB",          cat:"iPhone 12", price:16500, img:GSMArena("apple-iphone-12"), desc:"أبيض - شريحة A14 Bionic"},
+  {id:37, name:"iPhone 12 mini 128GB",    cat:"iPhone 12", price:15500, img:GSMArena("apple-iphone-12-mini"), desc:"أخضر - خفيف الوزن وسهل الاستخدام بيد واحدة"},
 
   // ===== سلسلة iPhone 11 =====
-  {id:38, name:"iPhone 11 Pro Max 256GB", cat:"iPhone 11", price:20500, img:"images/iphone-11-pro-max-midnight-green.jpg", desc:"أخضر داكن - بطارية ممتازة وثلاث كاميرات"},
-  {id:39, name:"iPhone 11 Pro 64GB",      cat:"iPhone 11", price:17000, img:"images/iphone-11-pro-space-gray.jpg",         desc:"رمادي فلكي - شاشة Super Retina XDR"},
-  {id:40, name:"iPhone 11 128GB",         cat:"iPhone 11", price:14500, img:"images/iphone-11-white.jpg",                  desc:"أبيض - أفضل قيمة مقابل سعر", badge:"اقتصادي"},
-  {id:41, name:"iPhone 11 64GB",          cat:"iPhone 11", price:12800, img:"images/iphone-11-black.jpg",                  desc:"أسود - كاميرا بزاوية فائقة الاتساع"},
+  {id:38, name:"iPhone 11 Pro Max 256GB", cat:"iPhone 11", price:20500, img:GSMArena("apple-iphone-11-pro-max"), desc:"أخضر داكن - بطارية ممتازة وثلاث كاميرات"},
+  {id:39, name:"iPhone 11 Pro 64GB",      cat:"iPhone 11", price:17000, img:GSMArena("apple-iphone-11-pro"), desc:"رمادي فلكي - شاشة Super Retina XDR"},
+  {id:40, name:"iPhone 11 128GB",         cat:"iPhone 11", price:14500, img:GSMArena("apple-iphone-11"), desc:"أبيض - أفضل قيمة مقابل سعر", badge:"اقتصادي"},
+  {id:41, name:"iPhone 11 64GB",          cat:"iPhone 11", price:12800, img:GSMArena("apple-iphone-11"), desc:"أسود - كاميرا بزاوية فائقة الاتساع"},
 
   // ===== إصدارات SE & X =====
-  {id:42, name:"iPhone SE (3rd Gen) 128GB", cat:"SE & X", price:15000, img:"images/iphone-se-3-midnight.jpg",  desc:"ميدنايت - شريحة A15 Bionic وبصمة Touch ID"},
-  {id:43, name:"iPhone XS Max 256GB",       cat:"SE & X", price:13500, img:"images/iphone-xs-max-gold.jpg",    desc:"ذهبي - شاشة OLED كبيرة 6.5 بوصة"},
-  {id:44, name:"iPhone XS 64GB",            cat:"SE & X", price:10800, img:"images/iphone-xs-silver.jpg",      desc:"فضي - إطار ستانلس ستيل أنيق"},
-  {id:45, name:"iPhone XR 128GB",           cat:"SE & X", price:10200, img:"images/iphone-xr-blue.jpg",        desc:"أزرق - بطارية ممتازة وشاشة Liquid Retina"},
-  {id:46, name:"iPhone X 64GB",             cat:"SE & X", price:9500,  img:"images/iphone-x-space-gray.jpg",   desc:"رمادي فلكي - بداية جيل Face ID الكلاسيكي"}
+  {id:42, name:"iPhone SE (3rd Gen) 128GB", cat:"SE & X", price:15000, img:GSMArena("apple-iphone-se-3-2022"), desc:"ميدنايت - شريحة A15 Bionic وبصمة Touch ID"},
+  {id:43, name:"iPhone XS Max 256GB",       cat:"SE & X", price:13500, img:GSMArena("apple-iphone-xs-max"), desc:"ذهبي - شاشة OLED كبيرة 6.5 بوصة"},
+  {id:44, name:"iPhone XS 64GB",            cat:"SE & X", price:10800, img:GSMArena("apple-iphone-xs"), desc:"فضي - إطار ستانلس ستيل أنيق"},
+  {id:45, name:"iPhone XR 128GB",           cat:"SE & X", price:10200, img:GSMArena("apple-iphone-xr"), desc:"أزرق - بطارية ممتازة وشاشة Liquid Retina"},
+  {id:46, name:"iPhone X 64GB",             cat:"SE & X", price:9500,  img:GSMArena("apple-iphone-x"), desc:"رمادي فلكي - بداية جيل Face ID الكلاسيكي"}
 ];
 
 /* =========================================================
@@ -347,7 +351,7 @@ function filtered(){
 }
 
 /* =========================================================
-   عرض المنتجات — بالصور
+   عرض المنتجات — بالصور (مع fallback)
    ========================================================= */
 function renderProducts(){
   const list = filtered();
@@ -359,7 +363,8 @@ function renderProducts(){
     <div class="card">
       ${p.badge ? `<span class="badge">${p.badge}</span>` : ""}
       <div class="thumb">
-        <img src="${p.img}" alt="${p.name}" loading="lazy">
+        <img src="${p.img}" alt="${p.name}" loading="lazy"
+             onerror="this.onerror=null;this.src='${FALLBACK_IMG}'">
       </div>
       <div class="card-body">
         <span class="cat">${p.cat}</span>
@@ -431,7 +436,8 @@ function renderCart(){
     if(!p) return "";
     return `
       <div class="cart-item">
-        <div class="ci-thumb"><img src="${p.img}" alt="${p.name}"></div>
+        <div class="ci-thumb"><img src="${p.img}" alt="${p.name}"
+             onerror="this.onerror=null;this.src='${FALLBACK_IMG}'"></div>
         <div class="ci-info">
           <h4>${p.name}</h4>
           <span>${(p.price * it.qty).toLocaleString()} ج.م</span>
