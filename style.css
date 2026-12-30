@@ -323,29 +323,28 @@ header.scrolled .nav{padding:12px 24px}
   background:linear-gradient(90deg,transparent,var(--gold),transparent);
   opacity:0;transition:opacity .3s;
 }
-.card:hover{
-  transform:translateY(-10px);
-  border-color:rgba(201,162,39,.5);
-  box-shadow:0 30px 60px rgba(0,0,0,.7), 0 0 40px rgba(201,162,39,.15);
+.thumb {
+  width: 100%;
+  aspect-ratio: 1 / 1;        /* مربع موحد لكل الكروت */
+  overflow: hidden;
+  border-radius: 18px 18px 0 0;
+  background: #111;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
-.card:hover::before{opacity:1}
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;         /* يظهر الموبايل كامل بدون قص */
+  object-position: center;
+  padding: 10px;               /* مسافة مريحة حوالين الجهاز */
+  transition: transform .4s ease;
+}
+.card:hover .thumb img {
+  transform: scale(1.06);
+}
 
-.thumb{
-  height:220px;
-  position:relative;overflow:hidden;
-  background:#0c0c12;
-}
-.thumb img{
-  width:100%;height:100%;object-fit:cover;
-  transition:transform .5s;
-  filter:brightness(.92) contrast(1.05);
-}
-.card:hover .thumb img{transform:scale(1.1)}
-.thumb::after{
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.55));
-  pointer-events:none;
-}
 
 .badge{
   position:absolute;top:14px;right:14px;z-index:2;
