@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تفاصيل المنتج — El TAWOUS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .detail-wrap{max-width:1100px;margin:auto;padding:120px 24px 70px}
+    .back-link{display:inline-flex;align-items:center;gap:8px;margin-bottom:24px;color:var(--gold3);font-weight:700}
+    .detail-card{display:grid;grid-template-columns:1fr 1.2fr;gap:36px;direction:rtl;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:32px;box-shadow:var(--shadow)}
+    .detail-img{background:#f4f5f7;border-radius:16px;aspect-ratio:1/1;display:grid;place-items:center;padding:24px}
+    .detail-img img{max-width:100%;max-height:100%;object-fit:contain}
+    .detail-cat{color:var(--gold3);font-weight:800;font-size:.85rem;letter-spacing:1.5px;text-transform:uppercase}
+    .detail-title{font-size:clamp(1.6rem,3vw,2.3rem);font-weight:900;margin:8px 0 12px}
+    .detail-price{font-family:"Playfair Display",serif;font-size:2rem;font-weight:900;color:var(--gold3);margin-bottom:18px}
+    .detail-desc{color:var(--muted);font-size:1rem;margin-bottom:24px}
+    .detail-actions{display:flex;gap:14px;flex-wrap:wrap}
+    .btn-wa{background:#16a34a;color:#fff;font-weight:800;padding:14px 26px;border-radius:999px;display:inline-flex;align-items:center;gap:8px}
+    @media(max-width:800px){.detail-card{grid-template-columns:1fr;padding:20px}}
+  </style>
+</head>
+<body>
+  <header id="header" class="scrolled">
+    <div class="nav">
+      <a href="index.html" class="logo">
+        <div class="mark">🦚</div>
+        El TAWOUS
+      </a>
+      <nav class="nav-links">
+        <a href="index.html#products">المنتجات</a>
+        <a href="index.html#footer">تواصل</a>
+      </nav>
+      <button class="cart-btn" id="openCart">
+        🛒 السلة
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="detail-wrap">
+    <a href="index.html#products" class="back-link">→ الرجوع إلى المنتجات</a>
+    <div class="detail-card" id="productDetail"></div>
+  </main>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="drawer">
+    <div class="drawer-head">
+      <h2>🛒 سلة التسوق</h2>
+      <button class="close" id="closeCart">✕</button>
+    </div>
+    <div class="drawer-body" id="cartBody"></div>
+    <div class="drawer-foot">
+      <div class="total-row">
+        <span>الإجمالي</span>
+        <span class="t-price" id="cartTotal">0 ج.م</span>
+      </div>
+      <button class="checkout" id="checkoutBtn">إتمام الشراء</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
