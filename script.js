@@ -89,6 +89,7 @@ const cartBody = $("#cartBody");
 const cartCount = $("#cartCount");
 const cartTotal = $("#cartTotal");
 const toast = $("#toast");
+const detailEl = $("#productDetail");
 
 /* =========================================================
    Loader — Cinematic Intro (60fps)
@@ -120,7 +121,7 @@ const toast = $("#toast");
     if (audioCtx.state === "suspended") audioCtx.resume();
   }
 
-  soundBtn.addEventListener("click", (e) => {
+  soundBtn?.addEventListener("click", (e) => {
     e.stopPropagation();
     initAudio();
     soundEnabled = !soundEnabled;
@@ -250,7 +251,7 @@ const toast = $("#toast");
     huds.forEach(el => el.classList.add("show"));
     warpSpeed = 3.5;
     let progress = 0;
-    introCore.classList.add("active");
+    introCore?.classList.add("active");
 
     const timer = setInterval(() => {
       progress += 4;
@@ -276,14 +277,14 @@ const toast = $("#toast");
   }
 
   function launchHero() {
-    introCore.classList.remove("active");
+    introCore?.classList.remove("active");
     warpSpeed = 32;
 
     setTimeout(() => {
       playBassDrop();
       spawnBurst();
-      shockwave.classList.add("boom");
-      nameWrap.classList.add("show");
+      shockwave?.classList.add("boom");
+      nameWrap?.classList.add("show");
       scrambleName();
       setTimeout(() => { warpSpeed = 1.6; }, 800);
     }, 180);
@@ -308,14 +309,14 @@ const header = $("#header");
 const toTop = $("#toTop");
 window.addEventListener("scroll", () => {
   if(window.scrollY > 40){
-    header.classList.add("scrolled");
-    toTop.classList.add("show");
+    header?.classList.add("scrolled");
+    toTop?.classList.add("show");
   } else {
-    header.classList.remove("scrolled");
-    toTop.classList.remove("show");
+    header?.classList.remove("scrolled");
+    toTop?.classList.remove("show");
   }
 });
-toTop.addEventListener("click", () => window.scrollTo({top:0, behavior:"smooth"}));
+toTop?.addEventListener("click", () => window.scrollTo({top:0, behavior:"smooth"}));
 
 /* =========================================================
    Reveal on scroll
@@ -337,6 +338,7 @@ function categories(){
 }
 
 function renderFilters(){
+  if(!filtersEl) return;
   filtersEl.innerHTML = categories().map(c =>
     `<button class="chip ${c===activeCat?'active':''}" data-cat="${c}">${c}</button>`
   ).join("");
@@ -354,13 +356,14 @@ function filtered(){
    عرض المنتجات — بالصور (مع fallback)
    ========================================================= */
 function renderProducts(){
+  if(!grid) return;
   const list = filtered();
   if(!list.length){
     grid.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:var(--muted);padding:40px">لا توجد نتائج مطابقة 🔍</p>`;
     return;
   }
   grid.innerHTML = list.map(p => `
-    <div class="card">
+    <div class="card" data-id="${p.id}" style="cursor:pointer">
       ${p.badge ? `<span class="badge">${p.badge}</span>` : ""}
       <div class="thumb">
         <img src="${p.img}" alt="${p.name}" loading="lazy"
@@ -379,6 +382,45 @@ function renderProducts(){
   `).join("");
 
   grid.querySelectorAll(".card").forEach(card => observer.observe(card));
+}
+
+/* =========================================================
+   صفحة تفاصيل المنتج (product.html)
+   ========================================================= */
+function renderProductDetail(){
+  if(!detailEl) return;
+  const id = Number(new URLSearchParams(location.search).get("id"));
+  const p = PRODUCTS.find(x => x.id === id) || PRODUCTS[0];
+  if(!p){
+    detailEl.innerHTML = `<p class="empty">المنتج غير موجود.</p>`;
+    return;
+  }
+
+  document.title = `${p.name} — El TAWOUS`;
+  const waText = encodeURIComponent(`مرحبا، أرغب في طلب: ${p.name} (${p.price.toLocaleString()} ج.م)`);
+
+  detailEl.innerHTML = `
+    <div class="detail-img">
+      <img src="${p.img}" alt="${p.name}" onerror="this.onerror=null;this.src='${FALLBACK_IMG}'">
+    </div>
+    <div>
+      <div class="detail-cat">${p.cat}</div>
+      <h1 class="detail-title">${p.name}</h1>
+      <div class="detail-price">${p.price.toLocaleString()} ج.م</div>
+      <p class="detail-desc">${p.desc}</p>
+      <div class="detail-actions">
+        <button class="btn-primary" id="detailAddBtn" type="button">🛒 أضف إلى السلة</button>
+        <a class="btn-wa" target="_blank" rel="noopener noreferrer" href="https://wa.me/${WHATSAPP_PHONE}?text=${waText}">💬 اطلب عبر واتساب</a>
+      </div>
+    </div>
+  `;
+
+  $("#detailAddBtn")?.addEventListener("click", (e) => {
+    const btn = e.currentTarget;
+    addToCart(p.id);
+    btn.textContent = "✓ تمت الإضافة";
+    setTimeout(() => { btn.textContent = "🛒 أضف إلى السلة"; }, 1200);
+  });
 }
 
 /* =========================================================
@@ -423,8 +465,9 @@ function cartTotalPrice(){
 
 function renderCart(){
   const count = cart.reduce((s, it) => s + it.qty, 0);
-  cartCount.textContent = count;
-  cartTotal.textContent = cartTotalPrice().toLocaleString() + " ج.م";
+  if(cartCount) cartCount.textContent = count;
+  if(cartTotal) cartTotal.textContent = cartTotalPrice().toLocaleString() + " ج.م";
+  if(!cartBody) return;
 
   if(!cart.length){
     cartBody.innerHTML = `<p class="empty">السلة فارغة 🛒<br>ابدأ التسوق الآن</p>`;
@@ -458,6 +501,7 @@ function renderCart(){
    ========================================================= */
 let toastTimer;
 function showToast(msg){
+  if(!toast) return;
   toast.textContent = msg;
   toast.classList.add("show");
   clearTimeout(toastTimer);
@@ -467,7 +511,7 @@ function showToast(msg){
 /* =========================================================
    الأحداث
    ========================================================= */
-filtersEl.addEventListener("click", e => {
+filtersEl?.addEventListener("click", e => {
   const chip = e.target.closest(".chip");
   if(!chip) return;
   activeCat = chip.dataset.cat;
@@ -475,24 +519,31 @@ filtersEl.addEventListener("click", e => {
   renderProducts();
 });
 
-$("#searchInput").addEventListener("input", e => {
+$("#searchInput")?.addEventListener("input", e => {
   searchTerm = e.target.value.trim();
   renderProducts();
 });
 
-grid.addEventListener("click", e => {
+grid?.addEventListener("click", e => {
   const btn = e.target.closest(".add");
-  if(!btn) return;
-  addToCart(Number(btn.dataset.id));
-  btn.textContent = "✓ تمت";
-  btn.classList.add("added");
-  setTimeout(() => {
-    btn.textContent = "أضف للسلة";
-    btn.classList.remove("added");
-  }, 1200);
+  if(btn){
+    addToCart(Number(btn.dataset.id));
+    btn.textContent = "✓ تمت";
+    btn.classList.add("added");
+    setTimeout(() => {
+      btn.textContent = "أضف للسلة";
+      btn.classList.remove("added");
+    }, 1200);
+    return;
+  }
+
+  const card = e.target.closest(".card[data-id]");
+  if(card){
+    location.href = `product.html?id=${encodeURIComponent(card.dataset.id)}`;
+  }
 });
 
-cartBody.addEventListener("click", e => {
+cartBody?.addEventListener("click", e => {
   const q = e.target.closest("[data-qty]");
   if(q){
     changeQty(Number(q.dataset.qty), Number(q.dataset.delta));
@@ -504,15 +555,15 @@ cartBody.addEventListener("click", e => {
 
 const overlay = $("#overlay");
 const drawer = $("#drawer");
-$("#openCart").addEventListener("click", () => {
-  drawer.classList.add("open");
-  overlay.classList.add("open");
+$("#openCart")?.addEventListener("click", () => {
+  drawer?.classList.add("open");
+  overlay?.classList.add("open");
 });
-$("#closeCart").addEventListener("click", closeCart);
-overlay.addEventListener("click", closeCart);
+$("#closeCart")?.addEventListener("click", closeCart);
+overlay?.addEventListener("click", closeCart);
 function closeCart(){
-  drawer.classList.remove("open");
-  overlay.classList.remove("open");
+  drawer?.classList.remove("open");
+  overlay?.classList.remove("open");
 }
 
 function buildWhatsAppOrderMessage(){
@@ -529,7 +580,7 @@ function buildWhatsAppOrderMessage(){
   return lines.join("\n");
 }
 
-$("#checkoutBtn").addEventListener("click", () => {
+$("#checkoutBtn")?.addEventListener("click", () => {
   if(!cart.length){
     showToast("⚠️ السلة فارغة");
     return;
@@ -548,4 +599,5 @@ $("#checkoutBtn").addEventListener("click", () => {
    ========================================================= */
 renderFilters();
 renderProducts();
+renderProductDetail();
 renderCart();
